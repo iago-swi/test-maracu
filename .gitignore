@@ -1,0 +1,10 @@
+# Documents de référence fournis, qui viennent d'autres auteurs
+assets/references/
+
+# Fichiers du système
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Cache local du vérificateur de design
+.impeccable/hook.cache.json

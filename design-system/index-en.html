@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARACU design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --skin:#5A1F78;      /* passion fruit skin, the brand violet */
+  --ultra:#1D0F42;     /* deep ultraviolet, night and depth */
+  --flash:#A12A93;     /* magenta flash, gradients only */
+  --pulp:#F4A92A;      /* pulp yellow-orange, the energy */
+  --pith:#F8EAF1;      /* pith, the pink-white flesh under the skin */
+  --seed:#150A1E;      /* seed black, type and pattern */
+  --white:#FFFFFF;
+
+  --display: "Archivo", "Arial Narrow", sans-serif;
+  --text: "Archivo", system-ui, sans-serif;
+
+  --step--1: clamp(.82rem, .8rem + .1vw, .9rem);
+  --step-0: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.15rem + .5vw, 1.6rem);
+  --step-2: clamp(1.7rem, 1.4rem + 1.4vw, 2.6rem);
+  --step-3: clamp(2.6rem, 1.8rem + 4vw, 5.2rem);
+  --step-4: clamp(3.6rem, 1.5rem + 10vw, 11rem);
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --tilt: -7deg;       /* the angle of the band on the can */
+  --seeds: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='110' viewBox='0 0 150 110'%3E%3Cg fill='%23150A1E'%3E%3Cpath id='s' d='M0-11C6-5 8 4 0 11C-8 4-6-5 0-11Z' transform='translate(22 26) rotate(28)'/%3E%3Cpath d='M0-11C6-5 8 4 0 11C-8 4-6-5 0-11Z' transform='translate(70 18) rotate(-14) scale(.8)'/%3E%3Cpath d='M0-11C6-5 8 4 0 11C-8 4-6-5 0-11Z' transform='translate(118 34) rotate(52)'/%3E%3Cpath d='M0-11C6-5 8 4 0 11C-8 4-6-5 0-11Z' transform='translate(44 72) rotate(-38) scale(.9)'/%3E%3Cpath d='M0-11C6-5 8 4 0 11C-8 4-6-5 0-11Z' transform='translate(94 82) rotate(12)'/%3E%3Cpath d='M0-11C6-5 8 4 0 11C-8 4-6-5 0-11Z' transform='translate(138 88) rotate(-60) scale(.75)'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{font-family:var(--text);font-stretch:100%;font-size:var(--step-0);line-height:1.55;color:var(--seed);background:var(--pith);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pulp);outline-offset:3px}
+
+/* ---------- type roles ---------- */
+.shout{font-family:var(--display);font-stretch:62%;font-weight:900;font-style:italic;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
+.wordmark{font-family:var(--display);font-stretch:62%;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.015em;line-height:.8}
+h2{font-family:var(--display);font-stretch:62%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:var(--step-3);line-height:.88;letter-spacing:-.01em}
+h3{font-stretch:75%;font-weight:800;font-size:var(--step-1);line-height:1.1}
+.lede{font-size:var(--step-1);line-height:1.35;max-width:34ch;font-weight:500}
+p{max-width:62ch}
+.small{font-size:var(--step--1)}
+code{font-family:inherit;font-weight:700;font-stretch:88%;font-variant-numeric:tabular-nums}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:20;display:flex;gap:1.5rem;align-items:center;padding:.7rem var(--gutter);background:var(--ultra);color:var(--pith)}
+.nav .wordmark{font-size:1.7rem;color:var(--pulp);text-decoration:none}
+.nav ul{display:flex;gap:1.25rem;list-style:none;padding:0;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{text-decoration:none;font-weight:600;font-stretch:80%;white-space:nowrap}
+.nav li a:hover{color:var(--pulp)}
+
+/* ---------- cover ---------- */
+.cover{position:relative;min-height:min(92vh,62vw);display:grid;align-items:end;background:var(--ultra) url("images/00-hero-burst.webp") right center/cover no-repeat;color:var(--white);padding:var(--gutter)}
+.cover .shout{font-size:var(--step-4);max-width:6ch}
+.cover .shout span{display:block;color:var(--pulp)}
+.cover p{margin-top:1.5rem;font-size:var(--step-1);max-width:26ch;font-weight:500}
+@media (max-width:760px){.cover{min-height:88vh;background-size:auto 68%;background-position:74% top}.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(29,15,66,.97) 40%,rgba(29,15,66,0) 72%)}.cover>*{position:relative}}
+
+/* ---------- the band: one diagonal, with seeds ---------- */
+.band{height:clamp(70px,9vw,130px);background:var(--pulp) var(--seeds) center/150px;transform:skewY(var(--tilt));margin:clamp(-65px,-4.5vw,-35px) 0;position:relative;z-index:2}
+
+/* ---------- sections ---------- */
+section{padding:clamp(5rem,11vw,10rem) var(--gutter)}
+.on-skin{background:var(--skin);color:var(--white)}
+.on-ultra{background:var(--ultra);color:var(--pith)}
+.on-pulp{background:var(--pulp);color:var(--seed)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem var(--gutter);align-items:end;margin-bottom:clamp(2.5rem,6vw,5rem)}
+@media (max-width:820px){.head{grid-template-columns:1fr}}
+.grid{display:grid;gap:clamp(1rem,2vw,1.75rem)}
+
+/* idea */
+.idea{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.idea h3{margin-bottom:.5rem}
+.idea div{border-top:6px solid var(--seed);padding-top:1rem}
+
+/* logo */
+.logos{grid-template-columns:repeat(12,1fr)}
+.lock{display:grid;place-items:center;min-height:300px;padding:2rem;position:relative;overflow:hidden}
+.lock .wordmark{font-size:clamp(4rem,9vw,8.5rem)}
+.lock small{position:absolute;left:1rem;bottom:.8rem;font-weight:600;font-stretch:80%}
+.lock.a{grid-column:span 8;background:var(--skin);color:var(--white)}
+.lock.b{grid-column:span 4;grid-row:span 2;background:var(--pulp);color:var(--seed)}
+.lock.b .wordmark{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(5rem,11vw,10rem)}
+.lock.c{grid-column:span 4;background:var(--seed);color:var(--pulp)}
+.lock.d{grid-column:span 4;background:var(--pith);color:var(--skin);border:2px solid var(--skin)}
+.lock.c .wordmark,.lock.d .wordmark{font-size:clamp(3rem,5.5vw,5rem)}
+.sub{display:block;font-family:var(--text);font-style:normal;font-stretch:100%;font-weight:700;font-size:max(.16em,12px);letter-spacing:.14em;margin-top:.6em;text-align:center}
+@media (max-width:820px){.lock.a,.lock.b,.lock.c,.lock.d{grid-column:1/-1;grid-row:auto}}
+.rules{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:2.5rem}
+.rules li{list-style:none;padding-left:1.6rem;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:.35em;width:.75rem;height:1.05rem;background:var(--pulp);border-radius:50% 50% 50% 50%/35% 35% 65% 65%;transform:rotate(28deg)}
+.rules.no li::before{background:none;border:2px solid currentColor}
+
+/* colour */
+.swatches{grid-template-columns:repeat(12,1fr)}
+.sw{min-height:230px;padding:1.1rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.15rem;border:0;text-align:left;font:inherit;cursor:pointer;color:inherit}
+.sw b{font-stretch:70%;font-weight:900;font-size:var(--step-1);line-height:1}
+.sw:nth-child(1){grid-column:span 5;background:var(--skin);color:#fff;min-height:320px}
+.sw:nth-child(2){grid-column:span 4;background:var(--pulp);min-height:320px}
+.sw:nth-child(3){grid-column:span 3;background:var(--ultra);color:#fff;min-height:320px}
+.sw:nth-child(4){grid-column:span 4;background:var(--seed);color:#fff}
+.sw:nth-child(5){grid-column:span 4;background:var(--pith);border:2px solid var(--seed)}
+.sw:nth-child(6){grid-column:span 4;background:linear-gradient(120deg,var(--flash),var(--skin) 55%,var(--ultra));color:#fff}
+@media (max-width:820px){.sw:nth-child(n){grid-column:span 6;min-height:190px}}
+.ratio{display:flex;height:56px;margin-top:2.5rem}
+.ratio i{display:block}
+.pairs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:1.75rem}
+.pair{padding:1.2rem;font-weight:800;font-stretch:75%;font-size:var(--step-1);line-height:1.1}
+.pair span{display:block;font-size:var(--step--1);font-weight:500;font-stretch:100%;margin-top:.5rem}
+.bad{position:relative}
+.bad::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 2px),var(--seed) calc(50% - 2px),var(--seed) calc(50% + 2px),transparent calc(50% + 2px))}
+
+/* typography */
+.spec{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--gutter);align-items:start}
+@media (max-width:900px){.spec{grid-template-columns:1fr}}
+.spec .shout{font-size:var(--step-4);color:var(--pulp)}
+.scale{border-top:2px solid currentColor;margin-top:3rem}
+.scale div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.28)}
+.scale div>span{font-size:var(--step--1);font-weight:600}
+@media (max-width:640px){.scale div{grid-template-columns:1fr}}
+.axis{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:1.5rem;font-size:var(--step-2);line-height:1.05}
+
+/* photography */
+.mode{margin-top:clamp(3rem,7vw,6rem)}
+.mode header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1rem var(--gutter);margin-bottom:1.5rem;align-items:end}
+@media (max-width:820px){.mode header{grid-template-columns:1fr}}
+figure{position:relative;overflow:hidden;background:var(--ultra)}
+figure img{width:100%;height:100%;object-fit:cover}
+figcaption{position:absolute;left:0;bottom:0;background:var(--seed);color:var(--pith);padding:.55rem .85rem;font-size:var(--step--1);font-weight:600;font-stretch:80%}
+.g-studio{grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(150px,19vw,290px)}
+.g-studio figure:nth-child(1){grid-column:span 4;grid-row:span 2}
+.g-studio figure:nth-child(2){grid-column:span 8}
+.g-studio figure:nth-child(3){grid-column:span 5}
+.g-studio figure:nth-child(4){grid-column:span 3}
+.g-env{grid-template-columns:repeat(3,1fr)}
+.g-env figure{aspect-ratio:16/9}
+.g-env figure:first-child{grid-column:1/-1;aspect-ratio:21/9}
+.g-ugc{grid-template-columns:repeat(3,1fr);max-width:1000px}
+.g-ugc figure{aspect-ratio:9/16;border-radius:22px}
+.g-camp{grid-template-columns:repeat(12,1fr)}
+.g-camp figure{aspect-ratio:4/5;grid-column:span 4}
+.g-camp figure:last-child{grid-column:span 4;aspect-ratio:auto}
+@media (max-width:820px){
+  .g-studio{grid-auto-rows:auto}.g-studio figure:nth-child(n){grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}
+  .g-studio figure:nth-child(1){aspect-ratio:4/5}
+  .g-env{grid-template-columns:1fr}.g-camp figure:nth-child(n){grid-column:1/-1;aspect-ratio:4/5}
+}
+
+/* layers */
+.stagewrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--gutter);align-items:start}
+@media (max-width:900px){.stagewrap{grid-template-columns:1fr}}
+.stage{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--stage,var(--skin));color:var(--ink,#fff);transition:background .25s}
+.stage img{position:absolute;pointer-events:none}
+.stage .ribbon{width:118%;max-width:none;left:-9%;top:-10%}
+.stage .seedsx{width:80%;left:24%;top:-12%;opacity:.95}
+.stage .half{width:30%;right:2%;bottom:-10%;transform:rotate(-14deg)}
+.stage .splat{width:26%;left:-5%;top:-9%}
+.stage .shout{position:absolute;left:5%;bottom:6%;font-size:clamp(2rem,5.6vw,5.6rem);white-space:nowrap}
+.stage[data-bg="check"]{background:repeating-conic-gradient(#d9d2dd 0 25%,#fff 0 50%) 0 0/28px 28px;--ink:var(--seed)}
+.stage[data-tex]{background-size:cover;background-position:center}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0}
+.chip{font:inherit;font-weight:700;font-stretch:80%;padding:.5rem 1rem;border:2px solid var(--seed);background:transparent;color:var(--seed);border-radius:99px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--seed);color:var(--pulp)}
+.cuts{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:2.5rem}
+.cut{background:repeating-conic-gradient(rgba(21,10,30,.09) 0 25%,transparent 0 50%) 0 0/24px 24px;aspect-ratio:4/3;display:grid;place-items:center;padding:1rem;position:relative}
+.cut img{max-height:100%;object-fit:contain}
+.cut span{position:absolute;left:0;bottom:0;background:var(--seed);color:var(--pith);padding:.55rem .85rem;font-size:var(--step--1);font-weight:600;font-stretch:80%}
+
+/* textures */
+.tex{grid-template-columns:repeat(3,1fr)}
+.tex a{display:grid;align-items:end;min-height:clamp(280px,36vw,520px);padding:1.5rem;background-size:cover;background-position:center;color:#fff;text-decoration:none}
+.tex .shout{font-size:var(--step-3)}
+.tex p{font-weight:600;margin-top:.5rem;max-width:22ch}
+@media (max-width:820px){.tex{grid-template-columns:1fr}}
+
+/* in use */
+.use{grid-template-columns:repeat(12,1fr);align-items:start}
+.mock{position:relative;overflow:hidden;background-size:cover;background-position:center}
+.m-web{grid-column:span 8;aspect-ratio:16/9;background-image:url("images/00-hero-burst.webp");color:#fff;padding:5%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.2rem}
+.m-web .shout{font-size:clamp(2rem,5.4vw,5.4rem);max-width:7ch}
+.m-post{grid-column:span 4;aspect-ratio:4/5;background-image:url("images/01-studio-packshot.webp");padding:7%}
+.m-post{color:var(--seed)}
+.m-post .shout{font-size:clamp(1.3rem,2.7vw,2.9rem)}
+.m-story{grid-column:span 3;aspect-ratio:9/16;border-radius:22px;background-image:url("images/08-ugc-hand-sky.webp");display:flex;flex-direction:column;justify-content:space-between;padding:8%}
+.m-bill{grid-column:span 9;min-width:0;background-image:url("images/03-studio-night.webp");background-position:left center;color:var(--pulp);display:grid;align-items:center;justify-items:end;padding:5%;text-align:right;align-self:stretch}
+.m-bill .shout{font-size:clamp(2rem,6vw,6.2rem)}
+.sticker{align-self:flex-start;background:var(--pulp);color:var(--seed);padding:.55em .85em;font-size:clamp(1rem,2vw,1.7rem);transform:rotate(var(--tilt))}
+.handle{color:#fff;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+@media (max-width:820px){.m-web,.m-post,.m-bill{grid-column:1/-1}.m-bill{aspect-ratio:16/9}.m-story{grid-column:span 7}}
+.btn{display:inline-block;font:inherit;font-stretch:75%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:1.1rem;letter-spacing:.02em;padding:.85em 1.5em;border:0;border-radius:99px;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:skewX(-8deg)}
+.btn.p{background:var(--pulp);color:var(--seed)}
+.btn.s{background:var(--skin);color:#fff}
+.btn.g{background:transparent;color:var(--seed);box-shadow:inset 0 0 0 3px var(--seed)}
+.kit{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:2.5rem}
+.tag{background:var(--seed);color:var(--pulp);font-weight:800;font-stretch:75%;padding:.55em .9em;border-radius:6px}
+
+/* index */
+table{width:100%;border-collapse:collapse;font-size:var(--step--1)}
+th,td{text-align:left;padding:.7rem .8rem .7rem 0;border-bottom:1px solid rgba(251,239,227,.25);vertical-align:middle}
+th{font-stretch:80%;font-weight:800}
+td img{width:64px;height:44px;object-fit:cover;background:var(--skin)}
+.tablewrap{overflow-x:auto}
+footer{padding:3rem var(--gutter);background:var(--seed);color:var(--pith)}
+footer .wordmark{font-size:var(--step-3);color:var(--pulp)}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,200%);background:var(--seed);color:var(--pulp);padding:.7rem 1.2rem;border-radius:99px;font-weight:700;transition:transform .25s;z-index:30}
+.toast.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <a class="wordmark" href="#top">Maracu</a>
+  <ul>
+    <li><a href="#idea">Idea</a></li>
+    <li><a href="#logo">Wordmark</a></li>
+    <li><a href="#colour">Colour</a></li>
+    <li><a href="#type">Type</a></li>
+    <li><a href="#photo">Photography</a></li>
+    <li><a href="#layers">Layers</a></li>
+    <li><a href="#texture">Texture</a></li>
+    <li><a href="#use">In use</a></li>
+    <li><a href="#files">Files</a></li>
+  </ul>
+</nav>
+
+<header class="cover" id="top">
+  <div>
+    <h1 class="shout">Wake the <span>fruit up.</span></h1>
+    <p>The design system for Maracu, a passion fruit energy drink. Version 0.1.</p>
+  </div>
+</header>
+
+<div class="band" aria-hidden="true"></div>
+
+<section id="idea">
+  <div class="head">
+    <h2>Loud fruit, strict rules</h2>
+    <p class="lede">Maracu sits between a fruit soda and an energy drink. It takes its colour from the first and its discipline from the second.</p>
+  </div>
+  <div class="grid idea">
+    <div><h3>Two colours do the work</h3><p>Violet from the skin, yellow-orange from the pulp. They sit opposite each other, so every layout has contrast before anything else is added.</p></div>
+    <div><h3>One diagonal</h3><p>The band on the can tilts at one angle. That angle is the only slant in the system: on dividers, stickers and buttons in motion.</p></div>
+    <div><h3>Seeds are the signature</h3><p>The black seed shape is our pattern, our bullet point and our texture. If a layout has no seed in it, it is not finished.</p></div>
+    <div><h3>Real fruit, real mess</h3><p>Pulp, juice and condensation are always photographed, never drawn. The graphics stay flat so the fruit can be wet.</p></div>
+  </div>
+</section>
+
+<section id="logo" class="on-ultra">
+  <div class="head">
+    <h2>The wordmark</h2>
+    <p class="lede">Six heavy, narrow, slanted capitals. On the can it runs upwards, so that is its first position everywhere else too.</p>
+  </div>
+  <div class="grid logos">
+    <div class="lock a"><div class="wordmark">Maracu<span class="sub">PASSION FRUIT ENERGY</span></div><small>Horizontal, with descriptor</small></div>
+    <div class="lock b"><div class="wordmark">Maracu</div><small>Vertical, reads upwards</small></div>
+    <div class="lock c"><div class="wordmark">Maracu</div><small>Pulp on seed</small></div>
+    <div class="lock d"><div class="wordmark">Maracu</div><small>Violet on pith</small></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--gutter)">
+    <ul class="grid rules" style="grid-template-columns:1fr;padding:0">
+      <li>Keep clear space equal to the height of the M on every side.</li>
+      <li>Smallest size: 18 mm wide in print, 72 px on screen.</li>
+      <li>Vertical version always reads from bottom to top.</li>
+    </ul>
+    <ul class="grid rules no" style="grid-template-columns:1fr;padding:0">
+      <li>Never set it white on pulp: the contrast is too low.</li>
+      <li>Never straighten it, outline it or add a shadow.</li>
+      <li>Never place it over the busy part of a photo.</li>
+    </ul>
+  </div>
+  <p class="small" style="margin-top:2rem;opacity:.75">The wordmark here is set in Archivo as a stand-in. A drawn logo file is still to be made.</p>
+</section>
+
+<section id="colour">
+  <div class="head">
+    <h2>Colour</h2>
+    <p class="lede">Sampled from the photography, so screens, cans and pictures agree. Select a swatch to copy its value.</p>
+  </div>
+  <div class="grid swatches">
+    <button class="sw" data-hex="#5A1F78"><b>Skin</b><code>#5A1F78</code><span class="small">The brand colour. Backgrounds, the can, large areas.</span></button>
+    <button class="sw" data-hex="#F4A92A"><b>Pulp</b><code>#F4A92A</code><span class="small">The energy. Bands, buttons, highlights.</span></button>
+    <button class="sw" data-hex="#1D0F42"><b>Ultraviolet</b><code>#1D0F42</code><span class="small">Night, depth, navigation.</span></button>
+    <button class="sw" data-hex="#150A1E"><b>Seed</b><code>#150A1E</code><span class="small">Text on light colours, the seed pattern.</span></button>
+    <button class="sw" data-hex="#F8EAF1"><b>Pith</b><code>#F8EAF1</code><span class="small">The pale flesh under the skin. Long reading and quiet pages.</span></button>
+    <button class="sw" data-hex="linear-gradient(120deg,#A12A93,#5A1F78 55%,#1D0F42)"><b>Flash</b><code>#A12A93 to #1D0F42</code><span class="small">Magenta appears only inside this gradient, behind product.</span></button>
+  </div>
+  <h3 style="margin-top:3.5rem">How much of each</h3>
+  <div class="ratio" role="img" aria-label="Proportions: skin 50 percent, pulp 25, ultraviolet 12, pith 8, seed 5">
+    <i style="flex:50;background:var(--skin)"></i><i style="flex:25;background:var(--pulp)"></i><i style="flex:12;background:var(--ultra)"></i><i style="flex:8;background:var(--pith);box-shadow:inset 0 0 0 2px var(--seed)"></i><i style="flex:5;background:var(--seed)"></i>
+  </div>
+  <h3 style="margin-top:3.5rem">Pairs that work, and one that does not</h3>
+  <div class="grid pairs">
+    <div class="pair" style="background:var(--skin);color:#fff">White on skin<span>Contrast 11.0 to 1</span></div>
+    <div class="pair" style="background:var(--pulp);color:var(--seed)">Seed on pulp<span>Contrast 9.6 to 1</span></div>
+    <div class="pair" style="background:var(--ultra);color:var(--pulp)">Pulp on ultraviolet<span>Contrast 8.8 to 1</span></div>
+    <div class="pair" style="background:var(--pith);color:var(--skin)">Skin on pith<span>Contrast 9.5 to 1</span></div>
+    <div class="pair bad" style="background:var(--pulp);color:#fff">White on pulp<span>Contrast 2.0 to 1. Do not use.</span></div>
+  </div>
+</section>
+
+<section id="type" class="on-skin">
+  <div class="spec">
+    <div>
+      <h2 style="margin-bottom:2rem">Type</h2>
+      <p class="shout">Cold.<br>Loud.<br>Purple.</p>
+    </div>
+    <div>
+      <p class="lede">One family, Archivo, used at two widths. Squeezed and slanted when we shout, normal width when we explain.</p>
+      <p style="margin-top:1rem">It is free, covers the Latin languages we need (French, German, Portuguese) and has a width axis, so the display and text styles come from one file.</p>
+      <div class="axis">
+        <span style="font-stretch:62%;font-weight:900;font-style:italic">Aa</span>
+        <span style="font-stretch:75%;font-weight:800">Aa</span>
+        <span style="font-stretch:100%;font-weight:500">Aa</span>
+        <span style="font-stretch:100%;font-weight:400">Aa</span>
+      </div>
+      <p class="small" style="margin-top:.5rem">Shout 62% width, 900 italic. Heading 75%, 800. Lead 100%, 500. Text 100%, 400.</p>
+    </div>
+  </div>
+  <div class="scale">
+    <div><span>Shout, 58 to 176 px</span><p class="shout" style="font-size:var(--step-3)">Passion fruit, switched on</p></div>
+    <div><span>Section, 42 to 83 px</span><p class="shout" style="font-size:var(--step-2)">Open one. Wake up.</p></div>
+    <div><span>Heading, 20 to 26 px</span><h3>250 ml of passion fruit and a clear head</h3></div>
+    <div><span>Lead, 20 to 26 px</span><p class="lede" style="max-width:40ch">Real passion fruit juice, natural caffeine, nothing that tastes like a laboratory.</p></div>
+    <div><span>Text, 16 to 18 px</span><p>Body copy is set at normal width with a line height of 1.55 and never wider than about 62 characters. Sentences are short. We describe the drink plainly and leave the shouting to the headlines.</p></div>
+    <div><span>Small, 13 to 14 px</span><p class="small">Captions, legal lines and ingredient lists. Never italic, never condensed.</p></div>
+  </div>
+  <ul class="grid rules" style="padding:0;margin-top:3rem">
+    <li>Shout lines are capitals, at most five words.</li>
+    <li>Everything below a heading is sentence case.</li>
+    <li>Only one shout line per view.</li>
+    <li>Text is never slanted to match the band.</li>
+  </ul>
+</section>
+
+<div class="band" aria-hidden="true"></div>
+
+<section id="photo">
+  <div class="head">
+    <h2>Photography</h2>
+    <p class="lede">Four ways of taking a picture. Each has its own light and its own job, and the can looks the same in all of them.</p>
+  </div>
+
+  <div class="mode" style="margin-top:0">
+    <header><h3>Studio</h3><p>Hard single light, one crisp shadow, a seamless backdrop in skin, pulp or black. For the shop, packaging pages and posters.</p></header>
+    <div class="grid g-studio">
+      <figure><img src="images/01-studio-packshot.webp" alt="Maracu can standing upright on a yellow-orange backdrop with a long violet shadow" loading="lazy"><figcaption>Packshot</figcaption></figure>
+      <figure><img src="images/02-studio-flatlay.webp" alt="Can lying among whole and halved passion fruits, seen from above" loading="lazy"><figcaption>Flat lay</figcaption></figure>
+      <figure><img src="images/03-studio-night.webp" alt="Can on wet black glass in near darkness, lit from behind" loading="lazy"><figcaption>Night studio</figcaption></figure>
+      <figure><img src="images/04-studio-macro.webp" alt="Close-up of the can lid and shoulder covered in condensation" loading="lazy"><figcaption>Macro</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="mode">
+    <header><h3>Environment</h3><p>The can alone in a real place, sharp in the foreground, life out of focus behind it. Always one of three hours: golden hour, hard noon, wet night.</p></header>
+    <div class="grid g-env">
+      <figure><img src="images/05-env-skatepark.webp" alt="Can on a skatepark ledge at sunset with a skater in the background" loading="lazy"><figcaption>Golden hour</figcaption></figure>
+      <figure><img src="images/06-env-pool.webp" alt="Can and a halved passion fruit on the tiled edge of a pool" loading="lazy"><figcaption>Hard noon</figcaption></figure>
+      <figure><img src="images/07-env-kiosk-night.webp" alt="Can on a street kiosk counter in the rain under neon light" loading="lazy"><figcaption>Wet night</figcaption></figure>
+      <figure><img src="images/13-process-slice.webp" alt="Hands slicing a passion fruit with juice and seeds spraying" loading="lazy"><figcaption>Ingredient</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="mode">
+    <header><h3>From the phone</h3><p>Pictures that look like our drinkers took them: vertical, a little crooked, daylight or phone flash. No retouching, no brand colours forced into the frame.</p></header>
+    <div class="grid g-ugc">
+      <figure><img src="images/08-ugc-hand-sky.webp" alt="Hand holding the can up against a blue sky and a palm tree" loading="lazy"><figcaption>In hand</figcaption></figure>
+      <figure><img src="images/09-ugc-selfie.webp" alt="Laughing woman taking a selfie with the can at a skatepark" loading="lazy"><figcaption>Selfie</figcaption></figure>
+      <figure><img src="images/10-ugc-festival.webp" alt="Man drinking from the can on a van tailgate at a festival campsite" loading="lazy"><figcaption>Taken by a friend</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="mode">
+    <header><h3>Campaign</h3><p>People in the studio, dressed in one brand colour against the other. Direct flash, a real laugh or a straight look, the can closest to the lens.</p></header>
+    <div class="grid g-camp">
+      <figure><img src="images/11-campaign-portrait.webp" alt="Man in a yellow-orange jacket holding the can towards the camera on a violet backdrop" loading="lazy"><figcaption>Portrait</figcaption></figure>
+      <figure><img src="images/12-campaign-friends.webp" alt="Two laughing friends with the can and a halved passion fruit on a yellow-orange backdrop" loading="lazy"><figcaption>Friends</figcaption></figure>
+      <figure><img src="images/00-hero-burst.webp" alt="Can in mid-air with passion fruit bursting around it" loading="lazy" style="object-position:72% center"><figcaption>Hero burst</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="layers" class="on-pulp">
+  <div class="head">
+    <h2>Layers</h2>
+    <p class="lede">Four cut-out pieces of fruit and juice with transparent backgrounds. Stack them on any brand colour or texture to build new pictures without a new shoot.</p>
+  </div>
+  <div class="stagewrap">
+    <div class="stage" id="stage" data-bg="skin">
+      <img class="seedsx" src="images/17-overlay-seeds.webp" alt="">
+      <img class="ribbon" src="images/15-overlay-ribbon.webp" alt="">
+      <img class="splat" src="images/14-overlay-splat.webp" alt="">
+      <img class="half" src="images/16-overlay-fruit-half.webp" alt="">
+      <p class="shout">Juice first.</p>
+    </div>
+    <div>
+      <h3>Try a background</h3>
+      <div class="chips" role="group" aria-label="Stage background">
+        <button class="chip" aria-pressed="true" data-set="skin">Skin</button>
+        <button class="chip" aria-pressed="false" data-set="ultra">Ultraviolet</button>
+        <button class="chip" aria-pressed="false" data-set="pith">Pith</button>
+        <button class="chip" aria-pressed="false" data-set="drops">Condensation</button>
+        <button class="chip" aria-pressed="false" data-set="rind">Rind</button>
+        <button class="chip" aria-pressed="false" data-set="check">Transparent</button>
+      </div>
+      <p>Order from back to front: seeds, ribbon, splat, fruit, then type. Let pieces run off the edge. Use at most three in one layout.</p>
+      <p style="margin-top:.75rem">They are not for pulp backgrounds: yellow juice on yellow disappears.</p>
+    </div>
+  </div>
+  <div class="grid cuts">
+    <a class="cut" href="../assets/images/14-overlay-splat.png"><img src="images/14-overlay-splat.webp" alt="Pulp splat with seeds" loading="lazy"><span>Splat</span></a>
+    <a class="cut" href="../assets/images/15-overlay-ribbon.png"><img src="images/15-overlay-ribbon.webp" alt="Ribbon of juice" loading="lazy"><span>Ribbon</span></a>
+    <a class="cut" href="../assets/images/16-overlay-fruit-half.png"><img src="images/16-overlay-fruit-half.webp" alt="Halved passion fruit" loading="lazy"><span>Fruit half</span></a>
+    <a class="cut" href="../assets/images/17-overlay-seeds.png"><img src="images/17-overlay-seeds.webp" alt="Scatter of seeds in pulp" loading="lazy"><span>Seed scatter</span></a>
+  </div>
+</section>
+
+<section id="texture">
+  <div class="head">
+    <h2>Texture</h2>
+    <p class="lede">Three surfaces from the product itself, plus the drawn seed pattern. They fill backgrounds where a flat colour would feel empty.</p>
+  </div>
+  <div class="grid tex">
+    <a href="../assets/images/18-texture-pulp.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.75),transparent 60%),url('images/18-texture-pulp.webp')"><div><p class="shout">Pulp</p><p>Taste, ingredients, anything about the fruit.</p></div></a>
+    <a href="../assets/images/19-texture-condensation.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.6),transparent 60%),url('images/19-texture-condensation.webp')"><div><p class="shout">Cold</p><p>Refreshment, summer, the fridge.</p></div></a>
+    <a href="../assets/images/20-texture-skin.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.6),transparent 60%),url('images/20-texture-skin.webp')"><div><p class="shout">Rind</p><p>Night, premium, limited editions.</p></div></a>
+  </div>
+  <h3 style="margin-top:3.5rem">Seed pattern</h3>
+  <p style="margin:.5rem 0 1.25rem">The only drawn element. Seed on pulp is the standard; it also runs in pulp on skin. Seeds never line up in rows.</p>
+  <div class="grid" style="grid-template-columns:2fr 1fr">
+    <div style="height:200px;background:var(--pulp) var(--seeds) center/150px"></div>
+    <div style="height:200px;background:var(--skin);position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:var(--pulp);-webkit-mask:var(--seeds) center/150px;mask:var(--seeds) center/150px"></div></div>
+  </div>
+</section>
+
+<section id="use" class="on-ultra">
+  <div class="head">
+    <h2>In use</h2>
+    <p class="lede">The same parts in four formats: a website opener, a poster, a story and a billboard.</p>
+  </div>
+  <div class="grid use">
+    <div class="mock m-web">
+      <p class="shout">Wake the fruit up</p>
+      <a class="btn p" href="#use">Find a can</a>
+    </div>
+    <div class="mock m-post"><p class="shout">Purple outside.<br>Loud inside.</p></div>
+    <div class="mock m-story"><span class="sticker shout">Found it</span><span class="handle">@maracu</span></div>
+    <div class="mock m-bill"><p class="shout">Stay up.<br>Stay fruity.</p></div>
+  </div>
+  <h3 style="margin-top:3.5rem">Buttons and tags</h3>
+  <div class="kit" style="background:var(--pith);padding:2rem;color:var(--seed)">
+    <a class="btn p" href="#use">Find a can</a>
+    <a class="btn s" href="#use">Order a case</a>
+    <a class="btn g" href="#use">See what is inside</a>
+    <span class="tag">250 ml</span>
+    <span class="tag">Zero sugar</span>
+    <span class="tag">New</span>
+  </div>
+  <p class="small" style="margin-top:1rem;opacity:.75">Buttons lean into the band's slant when pointed at. Labels say what happens next.</p>
+</section>
+
+<section id="files" class="on-ultra" style="padding-top:0">
+  <div class="head">
+    <h2>Files</h2>
+    <p class="lede">Twenty-one images made with Nano Banana 3. Full-size PNG originals sit in <code>assets/images</code>, lighter copies for the web in the <code>images</code> folder next to this page.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>File</th><th>Kind</th><th>Shape</th><th>Use it for</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</section>
+
+<footer>
+  <p class="wordmark">Maracu</p>
+  <p class="small" style="margin-top:1rem">Design system 0.1, December 2026. A concept in progress: name, wordmark and claims are not yet cleared for use.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const files = [
+  ["00-hero-burst","Campaign","16:9","Website opener, key visual"],
+  ["01-studio-packshot","Studio","4:5","Shop, posters, product pages"],
+  ["02-studio-flatlay","Studio","16:9","Banners, ingredient stories"],
+  ["03-studio-night","Studio","16:9","Billboards, dark pages"],
+  ["04-studio-macro","Studio","1:1","Social tiles, detail crops"],
+  ["05-env-skatepark","Environment","16:9","Brand pages, culture stories"],
+  ["06-env-pool","Environment","16:9","Summer campaigns"],
+  ["07-env-kiosk-night","Environment","16:9","Night campaigns"],
+  ["08-ugc-hand-sky","Phone","9:16","Stories, reels covers"],
+  ["09-ugc-selfie","Phone","9:16","Community walls, ads"],
+  ["10-ugc-festival","Phone","9:16","Event content"],
+  ["11-campaign-portrait","Campaign","4:5","Posters, paid social"],
+  ["12-campaign-friends","Campaign","4:5","Posters, paid social"],
+  ["13-process-slice","Ingredient","16:9","Taste and ingredient sections"],
+  ["14-overlay-splat","Layer, transparent","1:1","Corners, behind product"],
+  ["15-overlay-ribbon","Layer, transparent","16:9","Across a layout, behind type"],
+  ["16-overlay-fruit-half","Layer, transparent","1:1","Beside product or headline"],
+  ["17-overlay-seeds","Layer, transparent","16:9","Back layer, motion"],
+  ["18-texture-pulp","Texture","16:9","Full backgrounds, taste"],
+  ["19-texture-condensation","Texture","16:9","Full backgrounds, cold"],
+  ["20-texture-skin","Texture","16:9","Full backgrounds, night"]
+];
+document.getElementById("rows").innerHTML = files.map(f =>
+  `<tr><td><img src="images/${f[0]}.webp" alt="" loading="lazy"></td><td><a href="../assets/images/${f[0]}.png">${f[0]}.png</a></td><td>${f[1]}</td><td>${f[2]}</td><td>${f[3]}</td></tr>`).join("");
+
+const toast = document.getElementById("toast"); let t;
+document.querySelectorAll(".sw").forEach(b => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.hex); toast.textContent = "Copied " + b.querySelector("b").textContent.toLowerCase() + " value"; }
+  catch { toast.textContent = b.dataset.hex; }
+  toast.classList.add("on"); clearTimeout(t); t = setTimeout(() => toast.classList.remove("on"), 1600);
+}));
+
+const stage = document.getElementById("stage");
+const looks = {
+  skin:  {bg:"var(--skin)", ink:"#fff"},
+  ultra: {bg:"var(--ultra)", ink:"var(--pulp)"},
+  pith:  {bg:"var(--pith)", ink:"var(--skin)"},
+  drops: {bg:"url('images/19-texture-condensation.webp') center/cover", ink:"#fff"},
+  rind:  {bg:"url('images/20-texture-skin.webp') center/cover", ink:"var(--pulp)"},
+  check: null
+};
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c));
+  const k = c.dataset.set, l = looks[k];
+  stage.dataset.bg = k;
+  if (l) { stage.style.background = l.bg; stage.style.setProperty("--ink", l.ink); }
+  else { stage.style.background = ""; stage.style.removeProperty("--ink"); }
+}));
+</script>
+</body>
+</html>

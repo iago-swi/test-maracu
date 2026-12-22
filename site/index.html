@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARACU, réveille le fruit</title>
+<meta name="description" content="MARACU, la boisson énergisante au vrai jus de fruit de la passion. Concept pour la Suisse romande.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -13 24 26'%3E%3Cpath fill='%23F4A92A' d='M0-11C6-5 8 4 0 11C-8 4-6-5 0-11Z' transform='rotate(28)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>
+  // Mouvement uniquement si la personne ne demande pas à le réduire (?static=1 force la version fixe).
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]static=1/.test(location.search))
+    document.documentElement.classList.add('motion');
+</script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#composition">Aller au contenu</a>
+
+<header class="bar">
+  <a class="wordmark" href="#haut">Maracu</a>
+  <nav aria-label="Navigation principale">
+    <a href="#composition">Composition</a>
+    <a href="#gout">Goût</a>
+    <a href="#moments">Moments</a>
+  </nav>
+  <a class="btn p small" href="#trouver">Trouver une canette</a>
+</header>
+
+<main>
+
+<!-- ============ 1. OUVERTURE : six plans de profondeur ============ -->
+<section class="hero" id="haut" aria-labelledby="titre">
+  <div class="hero-stage">
+    <img class="plate" src="images/23-plate-night-vines.webp" alt="" width="2000" height="1125" fetchpriority="high">
+    <div class="ring-wrap" aria-hidden="true"><img class="ring" src="images/24-cutout-splash-ring.webp" alt="" width="2000" height="2000"></div>
+    <h1 class="shout hero-title" id="titre"><span class="l1">Réveille</span> <span class="l2">le&nbsp;fruit.</span></h1>
+    <img class="seeds" src="images/17-overlay-seeds.webp" alt="" width="1800" height="1013">
+    <div class="can-wrap"><img class="can" src="images/22-cutout-can-tilt.webp" alt="Canette fine de MARACU, violette avec une bande jaune orangé semée de graines, inclinée en plein vol" width="1333" height="2000" fetchpriority="high"></div>
+    <img class="fore" src="images/25-layer-foreground-blur.webp" alt="" width="2000" height="1125">
+    <div class="hero-copy">
+      <p>La boisson énergisante au vrai jus de fruit de la passion. 250&nbsp;ml, sans sucre, à boire bien froide.</p>
+      <div class="actions">
+        <a class="btn p" href="#trouver">Trouver une canette</a>
+        <a class="btn o" href="#composition">Voir la composition</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. VUE ÉCLATÉE ============ -->
+<section class="explode" aria-labelledby="titre-eclate">
+  <span class="anchor" id="composition"></span>
+  <div class="ex-stage">
+    <h2 class="shout ex-title" id="titre-eclate">Violet dehors. <span>Vivant dedans.</span></h2>
+
+    <div class="rig" role="img" aria-label="La canette s’ouvre en deux&#8239;: entre le couvercle et le corps apparaît une colonne de boisson jaune orangé, pleine de bulles et de graines.">
+      <img class="burst back" src="images/24-cutout-splash-ring.webp" alt="" loading="lazy">
+      <div class="interior"></div>
+      <img class="column" src="images/27-cutout-liquid-column.webp" alt="" loading="lazy">
+      <img class="burst front" src="images/24-cutout-splash-ring.webp" alt="" loading="lazy">
+      <div class="piece body"><img src="images/21-cutout-can-front.webp" alt=""><svg class="rim" viewBox="0 0 1333 2000" aria-hidden="true"><path d="M358 400 C358 453 977 453 977 400"/></svg></div>
+      <div class="piece lid"><img src="images/21-cutout-can-front.webp" alt=""><svg class="rim" viewBox="0 0 1333 2000" aria-hidden="true"><path d="M358 400 C358 453 977 453 977 400"/></svg></div>
+    </div>
+
+    <img class="drift d-whole" src="images/28-cutout-fruit-whole.webp" alt="" loading="lazy">
+    <img class="drift d-half" src="images/16-overlay-fruit-half.webp" alt="" loading="lazy">
+    <img class="drift d-seeds" src="images/17-overlay-seeds.webp" alt="" loading="lazy">
+
+    <ul class="labels">
+      <li class="label" data-anchor="667,300" data-side="right" data-at=".42"><b>250&nbsp;ml, servie froide</b><span>La canette fine, sortie du frigo.</span><i></i></li>
+      <li class="label" data-anchor="420,880" data-side="left" data-at=".52"><b>Vrai jus de fruit de la passion</b><span>Il passe avant tout le reste.</span><i></i></li>
+      <li class="label" data-anchor="900,660" data-side="right" data-at=".62"><b>Caféine naturelle</b><span>Pour garder l’élan.</span><i></i></li>
+      <li class="label" data-anchor="440,1500" data-side="left" data-at=".72"><b>Sans sucre</b><span>Le fruit fait le goût.</span><i></i></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 3. GOÛT, avec la vague de jus ============ -->
+<section class="taste" id="gout" aria-labelledby="titre-gout">
+  <div class="wave" aria-hidden="true"><img src="images/32-strip-juice-wave.webp" alt="" loading="lazy" width="2000" height="500"></div>
+  <div class="taste-grid">
+    <div class="taste-text">
+      <h2 class="shout" id="titre-gout">Le jus d’abord.</h2>
+      <p class="lede">On part du fruit, on le coupe, et on garde ce qu’il a de meilleur&#8239;: son jus. La caféine naturelle vient ensuite.</p>
+      <ul class="seedlist">
+        <li><b>Acidulé.</b> La première gorgée pique un peu, comme une cuillère dans le fruit.</li>
+        <li><b>Parfumé.</b> L’odeur arrive avant le goût, tropicale et franche.</li>
+        <li><b>Pétillant.</b> Des bulles fines, et le froid qui fait le reste.</li>
+      </ul>
+    </div>
+    <div class="taste-art">
+      <figure class="slice"><img src="images/13-process-slice.webp" alt="Des mains coupent un fruit de la passion au couteau, le jus et les graines giclent" loading="lazy" width="1800" height="1013"></figure>
+      <img class="t-whole" src="images/28-cutout-fruit-whole.webp" alt="Un fruit de la passion entier à la peau violette" loading="lazy" width="2000" height="2000">
+      <img class="t-half" src="images/16-overlay-fruit-half.webp" alt="Un fruit de la passion coupé en deux, plein de pulpe et de graines" loading="lazy" width="1800" height="1800">
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. CRI MASQUÉ DE PULPE ============ -->
+<section class="shoutmask" aria-labelledby="titre-froid">
+  <h2 class="shout" id="titre-froid"><span class="m1">Froid.</span><span class="m2">Fort.</span><span class="m3">Violet.</span></h2>
+</section>
+
+<div class="wipe" aria-hidden="true"><i class="w1"></i><i class="w2"></i></div>
+
+<!-- ============ 5. MOMENTS : bande horizontale pilotée au défilement ============ -->
+<section class="moments" id="moments" aria-labelledby="titre-moments">
+  <div class="mo-stage">
+    <div class="mo-track">
+      <div class="mo-intro">
+        <h2 id="titre-moments"><span>Reste debout.</span> <span>Reste fruité.</span></h2>
+        <p>Au skatepark, au bord de l’eau, devant le kiosque quand il pleut. La canette suit, bien froide.</p>
+      </div>
+      <figure class="shot wide tilt s-skate"><div class="frame"><img src="images/05-env-skatepark.webp" alt="Canette MARACU sur le rebord d’un skatepark au coucher du soleil, un skateur en plein saut derrière" loading="lazy" width="1800" height="1013"></div><figcaption>Fin de journée au skatepark</figcaption></figure>
+      <figure class="shot tall low"><div class="frame"><img src="images/08-ugc-hand-sky.webp" alt="Une main lève la canette devant un ciel bleu et un palmier" loading="lazy" width="1012" height="1800"></div><figcaption>Levée au soleil</figcaption></figure>
+      <figure class="shot wide high s-pool"><div class="frame"><img src="images/06-env-pool.webp" alt="Canette et demi-fruit de la passion au bord carrelé d’une piscine" loading="lazy" width="1800" height="1013"></div><figcaption>Au bord de l’eau</figcaption></figure>
+      <figure class="shot tall tilt"><div class="frame"><img src="images/09-ugc-selfie.webp" alt="Une femme rit et se prend en selfie avec la canette dans un skatepark" loading="lazy" width="1012" height="1800"></div><figcaption>Le selfie obligatoire</figcaption></figure>
+      <figure class="shot wide low s-kiosk"><div class="frame"><img src="images/07-env-kiosk-night.webp" alt="Canette sur le comptoir d’un kiosque de rue, de nuit, sous la pluie et les néons" loading="lazy" width="1800" height="1013"></div><figcaption>Au kiosque, sous la pluie</figcaption></figure>
+      <figure class="shot tall high tilt"><div class="frame"><img src="images/10-ugc-festival.webp" alt="Un homme boit à la canette, assis à l’arrière d’un van au camping d’un festival" loading="lazy" width="1012" height="1800"></div><figcaption>Entre deux concerts</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. APPEL FINAL ============ -->
+<section class="cta" id="trouver" aria-labelledby="titre-cta">
+  <div class="cta-text">
+    <h2 class="shout" id="titre-cta">Ouvre. <span>Réveille-toi.</span></h2>
+    <p class="lede">MARACU prépare son arrivée en Suisse romande. Pas encore de point de vente&#8239;: la première canette reste à remplir.</p>
+    <div class="actions">
+      <button class="btn p" type="button" data-say="Aucun point de vente pour l’instant. MARACU est un concept.">Trouver une canette</button>
+      <button class="btn o" type="button" data-say="Les commandes ne sont pas ouvertes. MARACU est un concept.">Commander un carton</button>
+    </div>
+    <p class="say" role="status" aria-live="polite"></p>
+  </div>
+  <div class="cta-art"><img src="images/30-social-ice-grab.webp" alt="Une main sort une canette MARACU d’un seau rempli de glaçons, entourée de fruits de la passion" loading="lazy" width="1599" height="2000"></div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-mark">
+    <p class="wordmark">Maracu</p>
+    <p class="descriptor" lang="en">PASSION FRUIT ENERGY</p>
+  </div>
+  <form class="news" novalidate>
+    <label for="mail">Être averti du lancement</label>
+    <div><input id="mail" type="email" autocomplete="off" placeholder="toi@exemple.ch"><button class="btn p small" type="submit">M’avertir</button></div>
+    <p class="news-say" role="status" aria-live="polite"></p>
+  </form>
+  <p class="legal">Raison sociale, adresse et mentions légales à compléter.<br>Ceci est un concept&#8239;: le nom, le logotype et les allégations ne sont pas validés. Aucun produit n’est en vente.</p>
+</footer>
+
+</body>
+</html>

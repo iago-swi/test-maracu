@@ -1,0 +1,4 @@
+Ce dossier garde ce qui ne sert plus. Le projet fonctionne sans lui.
+
+contact-sheet.jpg    Planche de contrôle des 21 images de la bibliothèque (00 à 20).
+contact-sheet-2.jpg  Planche de contrôle des calques de profondeur (21 à 32).
