@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARACU, carrousel Instagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;background:#1D0F42;color:#F8EAF1;line-height:1.55;padding:clamp(1.25rem,4vw,4rem) 0}
+h1,p{padding:0 clamp(1.25rem,4vw,4rem)}
+h1{font-stretch:62%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(2.4rem,6vw,4.5rem);line-height:.9;color:#F4A92A}
+ol{list-style:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:2rem 0;padding:0 clamp(1.25rem,4vw,4rem) 1rem;scroll-padding:0 clamp(1.25rem,4vw,4rem);scrollbar-color:#F4A92A #150A1E}
+li{flex:0 0 min(432px,80vw);scroll-snap-align:start}
+img{display:block;width:100%;height:auto}
+p{max-width:70ch;margin-top:.5rem}
+.tags{color:#F4A92A;font-weight:700;margin-top:1rem}
+:focus-visible{outline:3px solid #F4A92A;outline-offset:-3px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<h1>Le carrousel</h1>
+<p>Cinq images au format 4:5. Fais défiler de gauche à droite.</p>
+<ol tabindex="0" aria-label="Les cinq images du carrousel">
+<li><img src="export/slide-1.png" width="1080" height="1350" alt="Image 1 sur 5. Ton café peut aller se rhabiller. Une canette Maracu jaillit d’un mur de pulpe. Glisse."></li>
+<li><img src="export/slide-2.png" width="1080" height="1350" alt="Image 2 sur 5. Le jus d’abord. Du vrai jus de fruit de la passion, acidulé et parfumé. Le fruit passe devant."></li>
+<li><img src="export/slide-3.png" width="1080" height="1350" alt="Image 3 sur 5. Les idées claires. De la caféine naturelle pour rester debout. Zéro goût de laboratoire."></li>
+<li><img src="export/slide-4.png" width="1080" height="1350" alt="Image 4 sur 5. Sans sucre. Très froid. Une canette de 250 ml, à sortir du frigo et à boire bien fraîche."></li>
+<li><img src="export/slide-5.png" width="1080" height="1350" alt="Image 5 sur 5. Attrape la tienne. Ou commande un carton pour toute la bande. Trouve ta canette. @maracu"></li>
+</ol>
+<p><strong>@maracu</strong> Ton après-midi a besoin d’un fruit sous tension.<br>
+Du vrai jus de fruit de la passion, de la caféine naturelle, sans sucre.<br>
+Glisse jusqu’au bout, puis trouve ta canette.</p>
+<p class="tags">#Maracu #FruitDeLaPassion #BoissonÉnergisante #SansSucre #SuisseRomande #Lausanne #Genève #RéveilleLeFruit</p>
+</body>
+</html>

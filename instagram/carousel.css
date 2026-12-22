@@ -1,0 +1,40 @@
+/* MARACU carousel. 1080 x 1350. Tokens from ../index.html */
+:root{
+  --skin:#5A1F78;--ultra:#1D0F42;--flash:#A12A93;--pulp:#F4A92A;--pith:#F8EAF1;--seed:#150A1E;
+  --tilt:-7deg;
+  --seeds:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='110' viewBox='0 0 150 110'%3E%3Cg fill='%23150A1E'%3E%3Cpath d='M0-11C6-5 8 4 0 11C-8 4-6-5 0-11Z' transform='translate(22 26) rotate(28)'/%3E%3Cpath d='M0-11C6-5 8 4 0 11C-8 4-6-5 0-11Z' transform='translate(70 18) rotate(-14) scale(.8)'/%3E%3Cpath d='M0-11C6-5 8 4 0 11C-8 4-6-5 0-11Z' transform='translate(118 34) rotate(52)'/%3E%3Cpath d='M0-11C6-5 8 4 0 11C-8 4-6-5 0-11Z' transform='translate(44 72) rotate(-38) scale(.9)'/%3E%3Cpath d='M0-11C6-5 8 4 0 11C-8 4-6-5 0-11Z' transform='translate(94 82) rotate(12)'/%3E%3Cpath d='M0-11C6-5 8 4 0 11C-8 4-6-5 0-11Z' transform='translate(138 88) rotate(-60) scale(.75)'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{position:relative;font-family:"Archivo","Arial Narrow",sans-serif;background:var(--ultra);color:#fff;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+img{position:absolute;display:block;max-width:none}
+
+/* layers, back to front: .bg 0, .mid 1-4, type 5, .front 6-7, .ui 8 */
+.bg{position:absolute;inset:0;z-index:0}
+.z1{z-index:1}.z2{z-index:2}.z3{z-index:3}.z4{z-index:4}.z6{z-index:6}.z7{z-index:7}
+
+/* one 5400px strip shared by all five slides: whatever crosses a seam lives here */
+.strip{position:absolute;top:0;left:calc(var(--n) * -1080px);width:5400px;height:1350px;pointer-events:none}
+.strip.mid{z-index:2}
+.strip.over{z-index:4}
+.band{position:absolute;left:1080px;width:3240px;height:130px;top:1267px;transform-origin:0 50%;transform:skewY(var(--tilt));background:var(--pulp) var(--seeds) 0 10px/150px}
+/* centre line: y = 1332 at x=1080, falls 132.6px per slide (tan 7deg) */
+
+/* type: identical on every slide */
+.cri{position:absolute;z-index:5;left:70px;top:74px;font-stretch:62%;font-weight:900;font-style:italic;text-transform:uppercase;line-height:.88;letter-spacing:-.01em;white-space:nowrap}
+.cri span{display:block}
+.pulp{color:var(--pulp)}
+.txt{text-wrap:balance;position:absolute;z-index:5;left:72px;font-size:42px;line-height:1.3;font-weight:600}
+.dark{color:var(--seed)}
+
+/* progress: five seeds */
+.progress{position:absolute;z-index:8;left:70px;bottom:130px;display:flex;gap:18px;align-items:center;height:70px;padding:0 30px;background:var(--ultra);border-radius:99px}
+.progress i{width:22px;height:31px;border:3px solid var(--pith);border-radius:50%/35% 35% 65% 65%;transform:rotate(28deg)}
+.progress i.on{background:var(--pulp);border-color:var(--pulp)}
+
+.glisse{position:absolute;z-index:8;right:70px;bottom:130px;display:flex;align-items:center;gap:20px;height:96px;padding:0 42px 0 46px;background:var(--pulp);color:var(--seed);border-radius:99px;box-shadow:0 10px 34px rgba(21,10,30,.45);font-stretch:75%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:52px}
+.glisse b{width:24px;height:24px;border-top:8px solid;border-right:8px solid;transform:rotate(45deg);margin-left:-4px}
+.glisse b+b{margin-left:-24px}
+
+.btn{position:absolute;z-index:8;right:70px;top:1046px;background:var(--pulp);color:var(--seed);border-radius:99px;padding:30px 56px 34px;font-stretch:75%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:56px;line-height:1;letter-spacing:.01em;box-shadow:0 14px 40px rgba(21,10,30,.55)}
+.handle{position:absolute;z-index:8;right:70px;bottom:74px;height:70px;display:flex;align-items:center;padding:0 34px;background:var(--ultra);border-radius:99px;font-size:42px;font-weight:800;font-stretch:88%;color:#fff}
