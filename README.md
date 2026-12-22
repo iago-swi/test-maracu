@@ -4,7 +4,7 @@ Maracu est une marque **fictive** de boisson énergisante au fruit de la passion
 
 La marque, le produit et les textes sont inventés. Toutes les images sont générées, y compris les personnes qu'on y voit : aucune n'existe.
 
-Le site est en ligne ici : <https://temp.noth.ch/maracu/>
+Le site est en ligne ici : <https://temp.noth.ch/%5Btest%5D%20maracu/>
 
 ## Ce que contient le dépôt
 
