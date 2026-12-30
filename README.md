@@ -12,9 +12,9 @@ Le site est en ligne ici : <https://temp.noth.ch/%5Btest%5D%20maracu/>
 |---|---|
 | `site/` | La page de lancement du produit. C'est le seul dossier mis en ligne. |
 | `design-system/` | Le système de design : logotype, couleurs, typographie, photos, calques, textures. En français (`index.html`) et en anglais (`index-en.html`). |
-| `instagram/` | Un carrousel de cinq diapositives, avec ses exports en PNG (1080 × 1350) et sa légende. |
+| `social-media/instagram/` | Un carrousel de cinq diapositives, avec ses exports en PNG (1080 × 1350) et sa légende. |
 | `newsletter/` | Un modèle d'e-mail de 600 px de large, avec son aperçu. |
-| `assets/images/` | Les 33 images originales en pleine taille. |
+| `assets/generated/` | Les images originales en pleine taille (`images/`) et leur liste (`SOURCES.md`). |
 | `skills/brand-launch/` | Un skill Claude qui refait tout le parcours à partir d'un produit : recherche, marque, système de design, site, carrousel et newsletter. |
 | `archive/` | Les planches de contrôle des images. |
 

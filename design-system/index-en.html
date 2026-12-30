@@ -415,10 +415,10 @@ footer .wordmark{font-size:var(--step-3);color:var(--pulp)}
     </div>
   </div>
   <div class="grid cuts">
-    <a class="cut" href="../assets/images/14-overlay-splat.png"><img src="images/14-overlay-splat.webp" alt="Pulp splat with seeds" loading="lazy"><span>Splat</span></a>
-    <a class="cut" href="../assets/images/15-overlay-ribbon.png"><img src="images/15-overlay-ribbon.webp" alt="Ribbon of juice" loading="lazy"><span>Ribbon</span></a>
-    <a class="cut" href="../assets/images/16-overlay-fruit-half.png"><img src="images/16-overlay-fruit-half.webp" alt="Halved passion fruit" loading="lazy"><span>Fruit half</span></a>
-    <a class="cut" href="../assets/images/17-overlay-seeds.png"><img src="images/17-overlay-seeds.webp" alt="Scatter of seeds in pulp" loading="lazy"><span>Seed scatter</span></a>
+    <a class="cut" href="../assets/generated/images/14-overlay-splat.png"><img src="images/14-overlay-splat.webp" alt="Pulp splat with seeds" loading="lazy"><span>Splat</span></a>
+    <a class="cut" href="../assets/generated/images/15-overlay-ribbon.png"><img src="images/15-overlay-ribbon.webp" alt="Ribbon of juice" loading="lazy"><span>Ribbon</span></a>
+    <a class="cut" href="../assets/generated/images/16-overlay-fruit-half.png"><img src="images/16-overlay-fruit-half.webp" alt="Halved passion fruit" loading="lazy"><span>Fruit half</span></a>
+    <a class="cut" href="../assets/generated/images/17-overlay-seeds.png"><img src="images/17-overlay-seeds.webp" alt="Scatter of seeds in pulp" loading="lazy"><span>Seed scatter</span></a>
   </div>
 </section>
 
@@ -428,9 +428,9 @@ footer .wordmark{font-size:var(--step-3);color:var(--pulp)}
     <p class="lede">Three surfaces from the product itself, plus the drawn seed pattern. They fill backgrounds where a flat colour would feel empty.</p>
   </div>
   <div class="grid tex">
-    <a href="../assets/images/18-texture-pulp.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.75),transparent 60%),url('images/18-texture-pulp.webp')"><div><p class="shout">Pulp</p><p>Taste, ingredients, anything about the fruit.</p></div></a>
-    <a href="../assets/images/19-texture-condensation.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.6),transparent 60%),url('images/19-texture-condensation.webp')"><div><p class="shout">Cold</p><p>Refreshment, summer, the fridge.</p></div></a>
-    <a href="../assets/images/20-texture-skin.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.6),transparent 60%),url('images/20-texture-skin.webp')"><div><p class="shout">Rind</p><p>Night, premium, limited editions.</p></div></a>
+    <a href="../assets/generated/images/18-texture-pulp.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.75),transparent 60%),url('images/18-texture-pulp.webp')"><div><p class="shout">Pulp</p><p>Taste, ingredients, anything about the fruit.</p></div></a>
+    <a href="../assets/generated/images/19-texture-condensation.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.6),transparent 60%),url('images/19-texture-condensation.webp')"><div><p class="shout">Cold</p><p>Refreshment, summer, the fridge.</p></div></a>
+    <a href="../assets/generated/images/20-texture-skin.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.6),transparent 60%),url('images/20-texture-skin.webp')"><div><p class="shout">Rind</p><p>Night, premium, limited editions.</p></div></a>
   </div>
   <h3 style="margin-top:3.5rem">Seed pattern</h3>
   <p style="margin:.5rem 0 1.25rem">The only drawn element. Seed on pulp is the standard; it also runs in pulp on skin. Seeds never line up in rows.</p>
@@ -469,7 +469,7 @@ footer .wordmark{font-size:var(--step-3);color:var(--pulp)}
 <section id="files" class="on-ultra" style="padding-top:0">
   <div class="head">
     <h2>Files</h2>
-    <p class="lede">Twenty-one images made with Nano Banana 3. Full-size PNG originals sit in <code>assets/images</code>, lighter copies for the web in the <code>images</code> folder next to this page.</p>
+    <p class="lede">Twenty-one images made with Nano Banana 3. Full-size PNG originals sit in <code>assets/generated/images</code>, lighter copies for the web in the <code>images</code> folder next to this page.</p>
   </div>
   <div class="tablewrap"><table>
     <thead><tr><th></th><th>File</th><th>Kind</th><th>Shape</th><th>Use it for</th></tr></thead>
@@ -509,7 +509,7 @@ const files = [
   ["20-texture-skin","Texture","16:9","Full backgrounds, night"]
 ];
 document.getElementById("rows").innerHTML = files.map(f =>
-  `<tr><td><img src="images/${f[0]}.webp" alt="" loading="lazy"></td><td><a href="../assets/images/${f[0]}.png">${f[0]}.png</a></td><td>${f[1]}</td><td>${f[2]}</td><td>${f[3]}</td></tr>`).join("");
+  `<tr><td><img src="images/${f[0]}.webp" alt="" loading="lazy"></td><td><a href="../assets/generated/images/${f[0]}.png">${f[0]}.png</a></td><td>${f[1]}</td><td>${f[2]}</td><td>${f[3]}</td></tr>`).join("");
 
 const toast = document.getElementById("toast"); let t;
 document.querySelectorAll(".sw").forEach(b => b.addEventListener("click", async () => {
