@@ -40,7 +40,7 @@ prices, awards, reviews, customer counts). You may say qualitatively: <the allow
 No health or effect claims. No testimonials with names.
 
 ## Assets
-Web copies: `design-system/images/<name>.webp`. Originals: `assets/images/<name>.png`. Copy the images you use into your own folder (`images/` inside it), so that your folder works on its own and no path points outside it.
+Web copies: `design-system/images/<name>.webp`. Originals: `assets/generated/images/<name>.png`. Copy the images you use into your own folder (`images/` inside it), so that your folder works on its own and no path points outside it.
 <three tables: transparent cut-outs, opaque backgrounds and textures, finished photographs.
 For every file: shape, what is in it, where the subject sits and where the empty space is.>
 Look at the images you plan to use before placing them, so crops and text never land on the pack's lettering.
@@ -101,7 +101,7 @@ and 390x844: top of hero, mid-hero, three stages of the exploded view, each tran
 You are designing an Instagram carousel for <NAME>. Act as a senior social art director. First read the
 shared brief and follow it exactly: <path>. Then read the design system page.
 
-Build five slides, portrait 4:5, exactly 1080 x 1350 px, in `instagram/`:
+Build five slides, portrait 4:5, exactly 1080 x 1350 px, in `social-media/instagram/`:
 - slide-1.html to slide-5.html (body exactly 1080x1350, no margin), shared carousel.css
 - export/slide-1.png to slide-5.png, exported by headless screenshot; verify each is 1080x1350 and that
   the brand font rendered, not a fallback

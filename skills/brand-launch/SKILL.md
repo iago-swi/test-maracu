@@ -66,7 +66,7 @@ python scripts/prep_assets.py <originals-dir> <web-dir> <contact-sheet.jpg>
 
 This writes WebP copies (max 2000 px, alpha kept), prints size and whether real transparency is present, and builds a contact sheet. Open the contact sheet and actually look: is the pack the same everywhere, is the lettering right, do the cut-outs have transparency.
 
-Name files `NN-kind-subject` (`01-studio-packshot`, `14-overlay-splat`), originals in `assets/images`, web copies in the `images/` folder of the design system (`design-system/images`).
+Name files `NN-kind-subject` (`01-studio-packshot`, `14-overlay-splat`), originals in `assets/generated/images`, web copies in the `images/` folder of the design system (`design-system/images`).
 
 ## Stage 5: Design system page
 
@@ -104,7 +104,7 @@ The three builds need separated planes that the library does not have yet: far b
 
 Read `references/builder-briefs.md`. It contains the shared brief template and the three task prompts.
 
-Write the shared brief to a file once (tokens, type, voice and language rules, the full asset table with a one-line description of each image, working rules), then start the three subagents in one message so they run in parallel, each writing only inside its own folder: `site/`, `instagram/`, `newsletter/`. Use Sonnet for them unless the user asks otherwise.
+Write the shared brief to a file once (tokens, type, voice and language rules, the full asset table with a one-line description of each image, working rules), then start the three subagents in one message so they run in parallel, each writing only inside its own folder: `site/`, `social-media/instagram/`, `newsletter/`. Use Sonnet for them unless the user asks otherwise.
 
 The subagents cannot see this conversation. The brief is all they know, so the asset descriptions in it must say what is in each picture and where the empty space is. Tell them to verify with headless screenshots, not with the shared browser pane, and to report exactly what they did and did not check.
 

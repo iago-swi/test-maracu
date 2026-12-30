@@ -43,7 +43,7 @@
         "rule": "low-contrast",
         "value": "*",
         "files": [
-          "instagram/slide-3.html"
+          "social-media/instagram/slide-3.html"
         ],
         "createdAt": "2026-12-22T14:12:11.231Z",
         "reason": "assistant: false positive; the scanner measures the dark headline against the slide's base colour, but the exported slide shows it on the pulp-yellow layer (seed on pulp 9.6:1, violet on pulp 5.5:1)"

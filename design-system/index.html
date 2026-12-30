@@ -420,10 +420,10 @@ footer .wordmark{font-size:var(--step-3);color:var(--pulp)}
     </div>
   </div>
   <div class="grid cuts">
-    <a class="cut" href="../assets/images/14-overlay-splat.png"><img src="images/14-overlay-splat.webp" alt="Éclaboussure de pulpe avec ses graines" loading="lazy"><span>Éclaboussure</span></a>
-    <a class="cut" href="../assets/images/15-overlay-ribbon.png"><img src="images/15-overlay-ribbon.webp" alt="Ruban de jus" loading="lazy"><span>Ruban</span></a>
-    <a class="cut" href="../assets/images/16-overlay-fruit-half.png"><img src="images/16-overlay-fruit-half.webp" alt="Demi-fruit de la passion" loading="lazy"><span>Demi-fruit</span></a>
-    <a class="cut" href="../assets/images/17-overlay-seeds.png"><img src="images/17-overlay-seeds.webp" alt="Graines en vol dans leur pulpe" loading="lazy"><span>Semis de graines</span></a>
+    <a class="cut" href="../assets/generated/images/14-overlay-splat.png"><img src="images/14-overlay-splat.webp" alt="Éclaboussure de pulpe avec ses graines" loading="lazy"><span>Éclaboussure</span></a>
+    <a class="cut" href="../assets/generated/images/15-overlay-ribbon.png"><img src="images/15-overlay-ribbon.webp" alt="Ruban de jus" loading="lazy"><span>Ruban</span></a>
+    <a class="cut" href="../assets/generated/images/16-overlay-fruit-half.png"><img src="images/16-overlay-fruit-half.webp" alt="Demi-fruit de la passion" loading="lazy"><span>Demi-fruit</span></a>
+    <a class="cut" href="../assets/generated/images/17-overlay-seeds.png"><img src="images/17-overlay-seeds.webp" alt="Graines en vol dans leur pulpe" loading="lazy"><span>Semis de graines</span></a>
   </div>
 </section>
 
@@ -433,9 +433,9 @@ footer .wordmark{font-size:var(--step-3);color:var(--pulp)}
     <p class="lede">Trois surfaces tirées du produit lui-même, et le motif de graines dessiné. Elles remplissent les fonds là où un aplat paraîtrait vide.</p>
   </div>
   <div class="grid tex">
-    <a href="../assets/images/18-texture-pulp.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.75),transparent 60%),url('images/18-texture-pulp.webp')"><div><p class="shout">Pulpe</p><p>Le goût, les ingrédients, tout ce qui parle du fruit.</p></div></a>
-    <a href="../assets/images/19-texture-condensation.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.6),transparent 60%),url('images/19-texture-condensation.webp')"><div><p class="shout">Froid</p><p>La fraîcheur, l’été, le frigo.</p></div></a>
-    <a href="../assets/images/20-texture-skin.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.6),transparent 60%),url('images/20-texture-skin.webp')"><div><p class="shout">Écorce</p><p>La nuit, le haut de gamme, les éditions limitées.</p></div></a>
+    <a href="../assets/generated/images/18-texture-pulp.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.75),transparent 60%),url('images/18-texture-pulp.webp')"><div><p class="shout">Pulpe</p><p>Le goût, les ingrédients, tout ce qui parle du fruit.</p></div></a>
+    <a href="../assets/generated/images/19-texture-condensation.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.6),transparent 60%),url('images/19-texture-condensation.webp')"><div><p class="shout">Froid</p><p>La fraîcheur, l’été, le frigo.</p></div></a>
+    <a href="../assets/generated/images/20-texture-skin.png" style="background-image:linear-gradient(0deg,rgba(21,10,30,.6),transparent 60%),url('images/20-texture-skin.webp')"><div><p class="shout">Écorce</p><p>La nuit, le haut de gamme, les éditions limitées.</p></div></a>
   </div>
   <h3 style="margin-top:3.5rem">Motif de graines</h3>
   <p style="margin:.5rem 0 1.25rem">Le seul élément dessiné. Graine sur pulpe est la version de référence&#8239;; il existe aussi en pulpe sur peau. Les graines ne s’alignent jamais en rangées.</p>
@@ -474,7 +474,7 @@ footer .wordmark{font-size:var(--step-3);color:var(--pulp)}
 <section id="files" class="on-ultra" style="padding-top:0">
   <div class="head">
     <h2>Fichiers</h2>
-    <p class="lede">Vingt et une images créées avec Nano Banana&nbsp;3. Les originaux PNG en pleine taille sont dans <code>assets/images</code>, les copies allégées pour le web dans le dossier <code>images</code> à côté de cette page.</p>
+    <p class="lede">Vingt et une images créées avec Nano Banana&nbsp;3. Les originaux PNG en pleine taille sont dans <code>assets/generated/images</code>, les copies allégées pour le web dans le dossier <code>images</code> à côté de cette page.</p>
   </div>
   <div class="tablewrap"><table>
     <thead><tr><th></th><th>Fichier</th><th>Type</th><th>Format</th><th>Usage</th></tr></thead>
@@ -514,7 +514,7 @@ const files = [
   ["20-texture-skin","Texture","16:9","Fonds pleins, la nuit"]
 ];
 document.getElementById("rows").innerHTML = files.map(f =>
-  `<tr><td><img src="images/${f[0]}.webp" alt="" loading="lazy"></td><td><a href="../assets/images/${f[0]}.png">${f[0]}.png</a></td><td>${f[1]}</td><td>${f[2]}</td><td>${f[3]}</td></tr>`).join("");
+  `<tr><td><img src="images/${f[0]}.webp" alt="" loading="lazy"></td><td><a href="../assets/generated/images/${f[0]}.png">${f[0]}.png</a></td><td>${f[1]}</td><td>${f[2]}</td><td>${f[3]}</td></tr>`).join("");
 
 const toast = document.getElementById("toast"); let t;
 document.querySelectorAll(".sw").forEach(b => b.addEventListener("click", async () => {
